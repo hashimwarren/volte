@@ -1,0 +1,43 @@
+name: Check vendor skills
+
+on:
+  schedule:
+    - cron: '17 14 * * 1' # Mondays at 14:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-vendor-skills
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check selected skill directories and licenses
+        run: python3 scripts/update-skills.py
+      - name: Open or refresh the review PR
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: automation/update-vendor-skills
+          base: main
+          add-paths: |
+            .agents/skills
+            licenses
+            skill-sources.json
+          title: Update official VOLTE skills
+          commit-message: Refresh vendor skills and source revisions
+          body: |
+            Review the changes to instructions, linked references, and licenses
+            in Files changed. Check any new commands or permissions against
+            the versions of the tools you run.
+
+            After merging, pull main in the bot's linked VOLTE checkout
+            and start a new chat. Revert this PR to roll back the files.

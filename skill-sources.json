@@ -1,0 +1,48 @@
+{
+  "varlock": {
+    "repo": "dmno-dev/varlock",
+    "branch": "main",
+    "commit": "590cf73e60ae90bd994ce2fe83907847a9d07da9",
+    "paths": [
+      "packages/varlock-website/public/.well-known/agent-skills/varlock-agent-readiness",
+      "packages/varlock-website/public/.well-known/agent-skills/varlock-docs-search",
+      "skills/varlock"
+    ]
+  },
+  "orca": {
+    "repo": "stablyai/orca",
+    "branch": "main",
+    "commit": "43c0a2673d6967a84c22d1e12da8337685bd338e",
+    "paths": [
+      "skills/jira-tickets",
+      "skills/orca-cli",
+      "skills/orca-computer-use",
+      "skills/orca-emulator",
+      "skills/orca-emulator-android",
+      "skills/orca-jira",
+      "skills/orca-linear",
+      "skills/orca-per-workspace-env",
+      "skills/orca-plugin-authoring",
+      "skills/orchestration"
+    ]
+  },
+  "tailscale": {
+    "repo": "tailscale/tailscale-skill",
+    "branch": "main",
+    "commit": "4f05d353efc56962546aa26ccc59bb08ca699ad1",
+    "paths": [
+      "skills/tailscale"
+    ]
+  },
+  "executor": {
+    "repo": "UsefulSoftwareCo/executor",
+    "branch": "v2",
+    "commit": "e46ef2876f518d3e181f4ed345033750d40ac0c1",
+    "paths": [
+      "packages/app-templates/executor/skills/app-authoring",
+      "packages/app-templates/executor/skills/app-publishing",
+      "packages/app-templates/executor/skills/code-mode",
+      "packages/app-templates/executor/skills/executor"
+    ]
+  }
+}
